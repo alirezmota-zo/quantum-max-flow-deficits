@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this preprint, please cite the exact manuscript."
+title: "Exact quantum max-flow deficits and multigraded Hilbert series of multilinear ideals"
+authors:
+  - family-names: Motavalli
+    given-names: Ali Reza
+    orcid: "https://orcid.org/0009-0002-7640-125X"
+date-released: "2026-12-25"
+repository-code: "https://github.com/alirezmota-zo/quantum-max-flow-deficits"
+url: "https://github.com/alirezmota-zo/quantum-max-flow-deficits"
+license: CC-BY-4.0
+keywords:
+  - quantum max-flow min-cut
+  - tensor networks
+  - multigraded Hilbert series
+  - Koszul syzygies
+  - matrix pencils
+  - Fröberg conjecture
+  - Lean
+preferred-citation:
+  type: unpublished
+  title: "Exact quantum max-flow deficits and multigraded Hilbert series of multilinear ideals"
+  authors:
+    - family-names: Motavalli
+      given-names: Ali Reza
+      orcid: "https://orcid.org/0009-0002-7640-125X"
+  year: 2026
+  notes: "Unrefereed preprint, 25 December 2026. AI assistance disclosed in manuscript."
+  url: "https://github.com/alirezmota-zo/quantum-max-flow-deficits"
