@@ -9,8 +9,8 @@
 \newcommand{\QMC}{\mathrm{QMC}}
 \newcommand{\F}{\mathbb F}
 \title{Exact quantum max-flow deficits and multigraded Hilbert series of multilinear ideals}
-\author{Ali Reza Motavalli\thanks{Independent researcher. ORCID: 0009-0002-7640-125X.}}
-\date{25 December 2026}
+\author{Ali Reza Motavalli\\[3pt]{\small Independent researcher}\thanks{ORCID: 0009-0002-7640-125X.}}
+\date{\small\textit{For Zohre}\\[4pt]{\footnotesize Revised 26 December 2026}}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -74,7 +74,7 @@ otherwise. Equality holds precisely if some $g_i=2$ or at most one $g_i>1$. The 
 \begin{proof}
 The deficit formulas follow by substitution; the second bracket is twice the sum of all positive even-degree elementary monomials in the $x_i$. For fixed $P=\prod_i g_i$, concavity of $\log(2-e^t)$ on $[0,\log2)$ maximizes $\prod_i(2-g_i)$ at equal $g_i=P^{1/k}$; boundary cases follow by continuity. Thus the minimum ratio lies among equal $g$. For $g\le2^{1/k}$ the ratio is $[2-(2-g)^k]/g^k$, with derivative $2k[(2-g)^{k-1}-1]/g^{k+1}\le0$; beyond the tie it is $[2-(2-g)^k]/2$, increasing. Rational arm ratios approximate the optimum. The strict inequality follows from $2-x<1/x$ at $x=2^{1/k}>1$, and the limit by differentiating $\log(2-e^t)$ at zero.
 \end{proof}
-For $k=2$ this is the known ratio $2(\sqrt2-1)$ in \cite{cui}; the new statement concerns arbitrary connected branching and its explicit heterogeneous rank formula, not a universal lower bound for all networks. Parallel repetition of known disconnected deficits can reduce ratios further.
+For $k=2$ this is the known ratio $2(\sqrt2-1)$ in \cite{cui}; the statement here concerns arbitrary connected branching and its explicit heterogeneous rank formula, not a universal lower bound for all networks. Parallel repetition of known disconnected deficits can reduce ratios further.
 
 \paragraph{Arithmetic routing contrast.} In the two-arm tree set $n_1=n_2=2^{2j}$, $m_1=m_2=2n_1-1$, $j\ge1$. Every source and internal edge is a power of two and every output edge is odd. Thus each prime-by-prime additive flow with capacities $v_p(c_e)$ is zero (cut either inputs or outputs), and the product of these prime factors is one. Nevertheless $\QMF=2n_1^2-1$ and $\QMC=2n_1^2$. Independent prime routing is a sufficient lower-bound construction, not an exact rank criterion: its product can be arbitrarily smaller than the true flow even in a connected strict-deficit family.
 \section{High-central-input stars}
@@ -326,7 +326,7 @@ For sharpness fix $r$ and take $s\to\infty$ identical arms with desired real rat
 \]
 because $sp/m\to\log r$ and $s(p/m)^2\to0$. Divide \eqref{largebformula} by $M$ and pass through its finite sum: the limit is $1-(1-1/r)^r$ and the cut fraction tends to one. Finally let $r$ increase along a diagonal sequence of sufficiently many arms; the ratios tend to $1-e^{-1}$.
 \end{proof}
-For fixed $r=2,3,4$ these sharp infima are $3/4,19/27,175/256$, respectively, compared with the $3/4$ large-tree limit in Corollary \ref{ratio}. In particular the newly computed connected stars admit limiting relative deficit $1/e$. This is a sharp result only within the large-block family; it is not a universal lower bound on arbitrary tensor-network flow-to-cut ratios. All limiting operations vary network dimensions and number of arms, not tensor-power regularization of a fixed network.
+For fixed $r=2,3,4$ these sharp infima are $3/4,19/27,175/256$, respectively, compared with the $3/4$ large-tree limit in Corollary \ref{ratio}. In particular the connected stars considered here admit limiting relative deficit $1/e$. This is a sharp result only within the large-block family; it is not a universal lower bound on arbitrary tensor-network flow-to-cut ratios. All limiting operations vary network dimensions and number of arms, not tensor-power regularization of a fixed network.
 
 \begin{theorem}[Unrestricted low-input binary-star ratios]\label{globalratio}
 For every heterogeneous binary star with $n_i\le m_i\le2n_i$ and $r=3$ or $4$, over the attainment fields of Theorems \ref{three} and \ref{four}, respectively,
@@ -379,11 +379,13 @@ The finite categorical conditioning argument is also checked: \texttt{all\_hit\_
 
 \texttt{actual\_trilinear\_rank} checks the rank $26$ over every field for the displayed explicit three forms, via an exact integer $26\times26$ inverse minor and nonzero kernel vector; the signed-minor identity and positivity of the predecessor coefficients are checked separately, including the arbitrary-$r$ positive-truncation predecessor product inequality of Corollary \ref{allrhilbert}. The full arbitrary-coefficient multiplication matrix also has a verified signed-minor kernel identity, with rank at most $26$ whenever one signed-minor coefficient is nonzero; the generic-open argument is written. A finite-field regression script checks the four-input explicit witness ranks in 73 heterogeneous block profiles over $\mathbb F_{101}$; this is supplementary, not the general theorem. A second exact rational regression checks the pointwise global ratio formula in 27,118 heterogeneous profiles for each of $r=3,4$; the scalar overlap and polynomial inequalities used in that proof are separately verified in Lean. The identities linking arbitrary network assignments to the inductive upper, cut calculation, generic orbit arguments, paired-flattening intersection, and sheaf cohomology arguments remain written proofs, not claims of complete Lean formalization.
 
-\paragraph{Author contribution and assistance.} The author contributed to the choice of problem, critical interrogation of intermediate arguments, and direction of solution strategies. OpenAI ChatGPT assisted with mathematical development, computation, formalization and drafting. Google Gemini assisted with mathematical critique and refinement. This is an unrefereed preprint.
+\paragraph{Author contribution and assistance.} The author contributed to problem selection, critical interrogation of intermediate arguments, and the direction of solution strategies.
+
+\noindent\emph{AI assistance.} OpenAI Codex assisted with the citation review, editing and typesetting of this revision. OpenAI ChatGPT assisted with mathematical development, computation, formalization and drafting. Google Gemini assisted with mathematical critique and refinement. This is an unrefereed preprint.
 
 \begin{thebibliography}{9}
 \bibitem{cui} S. X. Cui, M. H. Freedman, O. Sattath, R. Stong, and G. Minton, Quantum max-flow/min-cut, \emph{J. Math. Phys.} 57 (2016), 062206. \href{https://arxiv.org/abs/1508.04644}{arXiv:1508.04644}.
-\bibitem{bridge} F. Gesmundo, V. Lysikov and S. Steffan, Quantum max-flow in the bridge graph, \emph{Transformation Groups} 30 (2025), 1751--1784. \href{https://doi.org/10.1007/s00031-024-09863-2}{doi:10.1007/s00031-024-09863-2}.
+\bibitem{bridge} F. Gesmundo, V. Lysikov and V. Steffan, Quantum max-flow in the bridge graph, \emph{Transformation Groups} 30 (2025), 1751--1784. \href{https://doi.org/10.1007/s00031-024-09863-2}{doi:10.1007/s00031-024-09863-2}.
 \bibitem{hastings} M. B. Hastings, The asymptotics of quantum max-flow min-cut, \href{https://arxiv.org/abs/1603.03717}{arXiv:1603.03717}.
 \bibitem{yu} N. Yu, Quantum max-flow min-cut theorem, \href{https://arxiv.org/abs/2110.00905}{arXiv:2110.00905}.
 \bibitem{fl} R. Fr\"oberg and S. Lundqvist, Questions and conjectures on extremal Hilbert series, \emph{Revista de la Uni\'on Matem\'atica Argentina} 59(2) (2018), 415--429. \href{https://inmabb.criba.edu.ar/revuma/pdf/v59n2/v59n2a10.pdf}{Question 6.1}.

@@ -1,5 +1,7 @@
 # Quantum max-flow deficits and heterogeneous binary stars
 
+**Revision of 26 December 2026.** The sector paper cites [Cui et al., Note 3.17](https://arxiv.org/pdf/1508.04644#page=15) for vanishing ratios by repetition and links the shared generic-pencil argument in [FanoutRank](FanoutRank.pdf). Here fixed (3,5) arms share a free center. The bridge-graph reference in FanoutRank now gives V. Steffan’s correct initial.
+
 **Ali Reza Motavalli** · Independent researcher · [ORCID 0009-0002-7640-125X](https://orcid.org/0009-0002-7640-125X)
 
 Contact: armotresearch@gmail.com
@@ -18,7 +20,7 @@ The archive includes the exact material proof certificates, Lean source modules,
 
 ## Exact quantum max-flow deficits and multigraded Hilbert series of multilinear ideals
 
-Unrefereed preprint, 25 December 2026.
+Unrefereed preprint, 26 December 2026.
 
 ### Abstract
 
@@ -36,4 +38,10 @@ The archive contains the exact manuscript source, thirteen Lean modules, their s
 
 ## Author contribution and assistance
 
-The author contributed to the choice of problem, critical interrogation of intermediate arguments, and direction of solution strategies. OpenAI ChatGPT assisted with mathematical development, computation, formalization and drafting. Google Gemini assisted with mathematical critique and refinement. The mathematical statements and verification scope are given in the manuscript; an unrefereed preprint is not an independent peer-review certification.
+The author contributed to problem selection, critical interrogation of intermediate arguments, and the direction of solution strategies.
+
+**AI assistance.**  OpenAI ChatGPT assisted with mathematical development, computation, formalization and drafting. Google Gemini assisted with mathematical critique and refinement. The mathematical statements and verification scope are given in the manuscript; an unrefereed preprint is not an independent peer-review certification.
+
+## Revision record
+
+OpenAI Codex assisted with the citation review, editing and typesetting of this revision. The [revision record](REVISION-2026-12-26.md) distinguishes these edits from the earlier proof checks. The original contribution disclosures remain in the manuscripts.

@@ -13,13 +13,10 @@
 \newcommand{\pr}{\mathbb P}
 \newcommand{\ex}{\mathbb E}
 \title{Sector-aware lower bounds and vanishing quantum max-flow ratios in heterogeneous binary stars}
-\author{Ali Reza Motavalli\thanks{Independent researcher. ORCID: 0009-0002-7640-125X.}}
-\date{26 December 2026}
+\author{Ali Reza Motavalli\\[3pt]{\small Independent researcher}\thanks{ORCID: 0009-0002-7640-125X.}}
+\date{\small\textit{For Zohre}\\[4pt]{\footnotesize Revised 26 December 2026}}
 \begin{document}
 \maketitle
-\vspace{-1.8em}
-\begin{center}\textit{For Zohre}\end{center}
-\vspace{0.3em}
 \begin{abstract}
 Consider a connected tensor-network star with two-dimensional internal bonds, central input dimension $r$, and heterogeneous leaf dimensions $n_i\le m_i\le2n_i$. Over any infinite field we establish a uniform flow-to-cut lower factor $1-(1-1/r)^r$ for every $r\le34$, without a large-block restriction. For arbitrary $r$, a sector refinement of the cut gives the same multiplicative guarantee, and the ordinary cut admits the dimension-independent lower bound $[1-(1-1/r)^r]/(1+r^{1/16})$. In contrast, the proposed ordinary-cut factor fails for sufficiently large $r$: an explicit star with 48 arms of dimensions $(3,5)$ violates it over every field, and a sequence of such connected stars has rank-to-cut ratio tending to zero. The proofs use balanced matrix pencils, shared multiaffine sections, and upper-orthant negative dependence. The actual tensor-matrix lower bounds, exact finite coefficient checks, arbitrary-pencil counterexample and vanishing upper ratio are verified in Lean.
 \end{abstract}
@@ -75,6 +72,8 @@ At $s=48$, $r=44538950739$, one has $\QMC=5^{48}$ and $R<c_r\QMC$. More generall
 \end{theorem}
 
 The results refine the large-block and low-input fanout families of \cite{fanout}. In particular, the failure of a constant ordinary-cut bound is specific to heterogeneous sector dimensions, even though all the arms in Theorem~\ref{fail} have the same pair of dimensions. The ordinary-cut lower factor now holds through $r=34$ with no further restrictions on $n_i,m_i$; the optimum for values beyond 34 is not determined here. The decay exponent $1/16$ in \eqref{decaylower} is a uniform lower-bound exponent, not claimed sharp.
+
+Cui et al.\ \cite[Note~3.17]{cui} already obtain vanishing ratios by parallel repetition. Here all arms meet one freely chosen center, and the external dimensions on each arm stay fixed at $(3,5)$.
 
 The distinction between algebraic flow and graph cuts is classical \cite{cui}. Exact bridge-graph formulas \cite{bridge} concern a different topology. Uniform large edge-dimension asymptotics \cite{hastings} and ancillary-edge enlargement \cite{yu} are also different regimes. The operator-algebraic cut relaxation of \cite{spitzer} concerns quantum graphs rather than the fixed tensor-contraction problem in this paper. The balanced shift blocks are classical, as in Kronecker pencil theory \cite{pencils}. Lower bounds require only explicit blocks; the special arbitrary-pencil upper for $(3,5)$ arms is established separately.
 
@@ -184,6 +183,8 @@ The omitted-set law is defined on the entire block-weighted output space; condit
 \section{Heterogeneous-sector obstruction}
 If every arm has $(n_i,m_i)=(3,5)$, its canonical balanced decomposition contains one length-one and one length-two block. A sector with $k$ length-two blocks has source size $r2^k$ and target size $2^{s-k}3^k$; its multiplicity is $\binom sk$. The upper bound for this canonical pencil is therefore $U(s,r)$ of Theorem~\ref{fail}. We require an upper for every pencil, not merely its canonical representative.
 
+The generic-pencil reduction in \cite{fanout} applies here as well. Its dense balanced orbit for nonsquare arms gives exactly these two blocks, and vanishing of the larger minors extends the upper bound to every specialization. We spell out this step for the present dimensions.
+
 Fix two arbitrary $5\times3$ arm matrices $A,B$ with zero-based column indices. Let
 \[
  W=[A_0\ B_0\ B_1\ A_2\ B_2],\qquad
@@ -225,11 +226,13 @@ The implementation uses Lean 4.34.1 (compiler commit \texttt{5045d005}) with Mat
 \end{itemize}
 The 97-module archive also contains supporting conditional upper-bound lemmas and a scalar homogeneous limit. The main theorems above do not depend on a formalized generic orbit-density theorem for arbitrary arm dimensions, nor on a claimed matching upper for the ordinary-cut lower factor. Establishing those broader upper results in the formal development would require an actual balanced-pencil density or equivalent factorization theorem and a matching multiaffine syzygy witness. We do not use a related written asymptotic refinement or a finite dependence-recipe failure beyond 34 to make a main claim here. In particular the exact optimal ordinary-cut factor beyond 34 and the optimal all-input lower exponent are unresolved in this formalized scope. Small-field existence of the lower-bound witnesses is not asserted.
 
-\paragraph{Contributions.} The author contributed to problem selection, critical interrogation of intermediate arguments, and the direction of solution strategies. OpenAI ChatGPT assisted with mathematical development, formalization, computation, and drafting.
+\paragraph{Contributions.} The author contributed to problem selection, critical interrogation of intermediate arguments, and the direction of solution strategies.
+
+\noindent\emph{AI assistance.} OpenAI Codex assisted with the citation review, editing and typesetting of this revision. OpenAI ChatGPT assisted with mathematical development, formalization, computation, and drafting.
 
 \begin{thebibliography}{10}
 \bibitem{cui} S. X. Cui, M. H. Freedman, O. Sattath, R. Stong and G. Minton, Quantum max-flow/min-cut, \emph{J. Math. Phys.} \textbf{57}, 062206 (2016). \href{https://arxiv.org/abs/1508.04644}{arXiv:1508.04644}.
-\bibitem{fanout} A. R. Motavalli, Exact quantum max-flow deficits in binary fanout networks and mixed-capacity stars (2026), \href{https://github.com/alirezmota-zo/quantum-max-flow-deficits}{research preprint and source}.
+\bibitem{fanout} A. R. Motavalli, \href{https://github.com/alirezmota-zo/quantum-max-flow-deficits/blob/316f8cfdb46546d2d1bfbd9b4e0c5a5d62e78a0f/FanoutRank.tex}{Exact quantum max-flow deficits and multigraded Hilbert series of multilinear ideals}, preprint, 25 December 2026.
 \bibitem{bridge} F. Gesmundo, V. Lysikov and V. Steffan, Quantum max-flow in the bridge graph, \emph{Transformation Groups} \textbf{30}, 1751--1784 (2025). \href{https://arxiv.org/abs/2212.09794}{arXiv:2212.09794}.
 \bibitem{hastings} M. B. Hastings, The asymptotics of quantum max-flow min-cut (2016), \href{https://arxiv.org/abs/1603.03717}{arXiv:1603.03717}.
 \bibitem{yu} N. Yu, Quantum max-flow min-cut theorem (2021), \href{https://arxiv.org/abs/2110.00905}{arXiv:2110.00905}.
